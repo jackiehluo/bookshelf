@@ -19,7 +19,7 @@ Fetch reading metadata from Readwise Books and highlights from Readwise Highligh
 READWISE_TOKEN="..." node scripts/sync-books.mjs
 ```
 
-The sync publishes finished, currently reading, and did-not-finish books. Wanted, unsorted, and deleted entries are excluded from new imports. Existing archive entries are retained when absent from those shelves, including paused books, which Readwise Books does not currently support.
+The sync publishes finished, currently reading, paused, and did-not-finish books. Wanted, interested, unsorted, and deleted entries are excluded from new imports. Existing archive entries are retained when absent from those shelves.
 
 Existing book IDs, titles, URLs, covers, highlights, and original dates added are preserved. On the first Readwise Books match, existing ratings and read dates take precedence over imported values. `sourceState.readwiseBooks` records the imported values so subsequent edits in Readwise Books can update ratings and read dates without repeatedly overwriting historical differences. This state stays out of the public catalog.
 
@@ -46,7 +46,7 @@ The daily GitHub Action needs one repository secret:
 
 The account must have access to Readwise Books. Each daily run reads the public Goodreads shelf widgets, updates Readwise Books, then fetches the Readwise library and highlights to rebuild the site. Goodreads is authoritative for shelf status and ratings. No Goodreads login cookie or API key is needed; `GOODREADS_USER_ID` is the public profile ID configured in the workflow.
 
-The widget exposes the 100 most recently updated books on each of `currently-reading`, `read`, `did-not-finish`, and `to-read`. This is an incremental feed over the existing imported history, not a complete library export. Changes beyond that window, removals, and private profiles cannot be detected. Goodreads can cache widgets, so changes may take another run to appear. Reading dates and reviews are not supplied and stay unchanged. Paused books remain in the archive because Readwise has no matching shelf.
+The widget exposes the 100 most recently updated books on each of `currently-reading`, `read`, `did-not-finish`, `on-hold`, and `to-read`. Goodreads `on-hold` maps to the Readwise Books paused shelf. This is an incremental feed over the existing imported history, not a complete library export. Changes beyond that window, removals, and private profiles cannot be detected. Each run requests the widgets with a fresh widget ID so Goodreads does not serve a cached shelf. Reading dates and reviews are not supplied and stay unchanged.
 
 `_data/goodreads-readwise-matches.json` binds Goodreads review IDs to Readwise Books IDs across title and edition changes. Ambiguous editions, missing linked books, and conflicting reviews are left unchanged while other books continue to sync. No title-prefix match is applied automatically.
 

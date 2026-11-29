@@ -28,7 +28,7 @@ test("accepts empty shelves but rejects login pages, wrong shelves, and incomple
   assert.throws(() => parseGoodreadsWidget(widget("read", row.replace("gr_flat_red_star_active.png", "changed.png")), "read", "42"), /Incomplete/);
 });
 
-test("fetches four independent public widgets ordered by latest change", async (t) => {
+test("fetches five independent public widgets ordered by latest change", async (t) => {
   const requests = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     requests.push({ url, options });
@@ -36,7 +36,7 @@ test("fetches four independent public widgets ordered by latest change", async (
     return new Response(widget(shelf, shelf === "read" ? row : ""));
   });
   assert.equal((await fetchGoodreadsShelves("42")).length, 1);
-  assert.equal(new Set(requests.map(({ url }) => url.searchParams.get("widget_id"))).size, 4);
+  assert.equal(new Set(requests.map(({ url }) => url.searchParams.get("widget_id"))).size, 5);
   assert.ok(requests.every(({ url, options }) => url.searchParams.get("sort") === "date_updated"
     && options.redirect === "error" && !options.headers));
   await assert.rejects(fetchGoodreadsShelves("not-an-id"), /numeric/);

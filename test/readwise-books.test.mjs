@@ -64,12 +64,13 @@ test("reads metadata without publishing wanted, unsorted, or deleted books", () 
     finished_reading_at: "2026-10-23T00:00:00Z", status_changed_at: "2026-10-23T00:00:00Z",
     created: "2026-10-28T00:00:00Z", product: null,
   };
-  const books = parseReadwiseBooks([raw, ...["want_to_read", "unsorted", "deleted"].map(status => ({ ...raw, status }))]);
+  const books = parseReadwiseBooks([raw, ...["want_to_read", "interested", "unsorted", "deleted"].map(status => ({ ...raw, status }))]);
   assert.equal(books.length, 1);
   assert.equal(books[0].dateRead, "2026-10-23");
   assert.equal(books[0].rating, 4.5);
   assert.equal(books[0].coverUrl, null);
   assert.equal(books[0].identifiers.readwiseBooks, "7");
+  assert.equal(parseReadwiseBooks([{ ...raw, status: "paused" }])[0].status, "paused");
   assert.throws(() => parseReadwiseBooks([{ ...raw, status: "unexpected" }]), /status/i);
 });
 

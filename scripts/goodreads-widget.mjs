@@ -4,6 +4,7 @@ export const goodreadsShelves = {
   "currently-reading": "currently_reading",
   read: "finished",
   "did-not-finish": "did_not_finish",
+  "on-hold": "paused",
   "to-read": "want_to_read",
 };
 
@@ -42,7 +43,7 @@ export const parseGoodreadsWidget = (script, shelf, userId) => {
   });
 };
 
-export const fetchGoodreadsShelves = async (userId) => {
+export const fetchGoodreadsShelves = async (userId, now = Date.now()) => {
   if (!/^\d+$/.test(userId)) throw new Error("GOODREADS_USER_ID must be a numeric profile ID.");
   const books = [];
   for (const shelf of Object.keys(goodreadsShelves)) {
@@ -50,7 +51,8 @@ export const fetchGoodreadsShelves = async (userId) => {
     url.search = new URLSearchParams({
       shelf, num_books: "100", sort: "date_updated", order: "d",
       show_author: "1", show_cover: "1", show_rating: "1", show_review: "0", show_tags: "0", show_title: "1",
-      widget_id: `bookshelf_v1_${shelf.replaceAll("-", "_")}`,
+      // A fresh widget ID per run avoids stale cached shelves.
+      widget_id: `bookshelf_v1_${shelf.replaceAll("-", "_")}_${now}`,
     });
     const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`Goodreads ${shelf} widget returned ${response.status}.`);

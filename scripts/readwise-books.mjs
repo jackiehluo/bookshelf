@@ -1,6 +1,6 @@
 const apiRoot = "https://readwise.io/books/api/v1/books";
-const shelfStatus = { finished: "read", currently_reading: "reading", did_not_finish: "dnf" };
-const excludedShelves = new Set(["want_to_read", "unsorted", "deleted"]);
+const shelfStatus = { finished: "read", currently_reading: "reading", paused: "paused", did_not_finish: "dnf" };
+const excludedShelves = new Set(["want_to_read", "interested", "unsorted", "deleted"]);
 const date = (value) => value?.slice(0, 10) || null;
 
 export const fetchReadwiseBooks = async (token) => {
