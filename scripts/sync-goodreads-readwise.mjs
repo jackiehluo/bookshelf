@@ -102,7 +102,7 @@ const reportIssues = async (source, { skipped, updates, creates }, previous) => 
   }
 };
 
-const mutateBooks = async (token, method, items) => {
+const mutateBooks = async (token, method, items, allowPausedRejection = false) => {
   const response = await fetch("https://readwise.io/books/api/v1/books", {
     method, headers: { Authorization: `Token ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ items }), redirect: "error", signal: AbortSignal.timeout(30_000),
@@ -111,6 +111,7 @@ const mutateBooks = async (token, method, items) => {
   const data = await response.json();
   assert.equal(data.results?.length, items.length, "Incomplete Readwise Books mutation response.");
   for (const [index, result] of data.results.entries()) {
+    if (allowPausedRejection && result.error?.code === "invalid_value") continue;
     assert.ok(!result.error && (method === "PATCH" ? result.status === "updated" && result.id === items[index].id
       : ["created", "existing"].includes(result.status) && Number.isInteger(result.book_id)),
     `Readwise Books ${method} item ${index} failed: ${result.error?.code || result.status}`);
@@ -120,8 +121,17 @@ const mutateBooks = async (token, method, items) => {
 
 export const applyGoodreadsSync = async (plan, token, saveMatches) => {
   await saveMatches(plan.matches);
-  for (let offset = 0; offset < plan.updates.length; offset += 100) {
-    await mutateBooks(token, "PATCH", plan.updates.slice(offset, offset + 100).map(({ item }) => item));
+  const paused = plan.updates.filter(({ item }) => item.status === "paused");
+  const others = plan.updates.filter(({ item }) => item.status !== "paused");
+  for (let offset = 0; offset < others.length; offset += 100) {
+    await mutateBooks(token, "PATCH", others.slice(offset, offset + 100).map(({ item }) => item));
+  }
+  // Readwise rejects the paused shelf until it is enabled in the app's settings.
+  const rejected = [];
+  for (let offset = 0; offset < paused.length; offset += 100) {
+    const batch = paused.slice(offset, offset + 100);
+    const results = await mutateBooks(token, "PATCH", batch.map(({ item }) => item), true);
+    results.forEach((result, index) => { if (result.error) rejected.push(batch[index]); });
   }
   for (let offset = 0; offset < plan.creates.length; offset += 10) {
     const batch = plan.creates.slice(offset, offset + 10);
@@ -129,6 +139,7 @@ export const applyGoodreadsSync = async (plan, token, saveMatches) => {
     for (const [index, result] of results.entries()) plan.matches[batch[index].source.reviewId] = result.book_id;
     await saveMatches(plan.matches);
   }
+  return { rejected };
 };
 
 const main = async () => {
@@ -145,7 +156,11 @@ const main = async () => {
     console.log("Dry run only. Pass --apply to update Readwise Books.");
     return;
   }
-  await applyGoodreadsSync(plan, token, (matches) => writeJson(statePath, matches));
+  const { rejected } = await applyGoodreadsSync(plan, token, (matches) => writeJson(statePath, matches));
+  for (const { title, item } of rejected) {
+    const book = source.find(({ reviewId }) => String(plan.matches[reviewId]) === String(item.id));
+    if (book) plan.skipped.push({ ...book, reason: "Readwise Books paused shelf is turned off", candidates: [{ id: item.id, title, author: book.author }] });
+  }
   const next = await fetchReadwiseBooks(token);
   const unresolved = new Set(plan.skipped.map(({ reviewId }) => reviewId));
   const attempted = source.filter(({ reviewId }) => !unresolved.has(reviewId));

@@ -67,3 +67,24 @@ test("persists create bindings and checks per-item failures even on HTTP 200", a
   globalThis.fetch.mock.mockImplementation(async () => Response.json({ results: [{ status: "error", error: { code: "invalid_value" } }] }));
   await assert.rejects(applyGoodreadsSync(plan, "token", async () => {}), /invalid_value/);
 });
+
+test("skips paused updates Readwise rejects without failing other updates", async (t) => {
+  const plan = {
+    matches: {}, creates: [], skipped: [],
+    updates: [
+      { title: "Done", item: { id: 1, status: "finished" } },
+      { title: "On hold", item: { id: 2, status: "paused" } },
+    ],
+  };
+  const bodies = [];
+  t.mock.method(globalThis, "fetch", async (_url, options) => {
+    const { items } = JSON.parse(options.body);
+    bodies.push(items);
+    return Response.json({ results: items.map(({ id, status }) => status === "paused"
+      ? { id, status: "error", error: { code: "invalid_value" } }
+      : { id, status: "updated", error: null }) });
+  });
+  const { rejected } = await applyGoodreadsSync(plan, "token", async () => {});
+  assert.deepEqual(bodies.map((items) => items.map(({ id }) => id)), [[1], [2]]);
+  assert.deepEqual(rejected.map(({ item }) => item.id), [2]);
+});
