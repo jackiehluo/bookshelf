@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "reviewId": "5310097014",
+    "title": "A Thousand Plateaus: Capitalism and Schizophrenia",
+    "author": "Gilles Deleuze",
+    "status": "paused",
+    "rating": null,
+    "reason": "Readwise Books paused shelf is turned off",
+    "candidates": [
+      {
+        "id": 1770693,
+        "title": "A Thousand Plateaus: Capitalism and Schizophrenia",
+        "author": "Gilles Deleuze"
+      }
+    ]
+  },
+  {
+    "reviewId": "9019317879",
+    "title": "On Belief (Thinking in Action)",
+    "author": "Slavoj Žižek",
+    "status": "paused",
+    "rating": null,
+    "reason": "Readwise Books paused shelf is turned off",
+    "candidates": [
+      {
+        "id": 1768163,
+        "title": "On Belief (Thinking in Action)",
+        "author": "Slavoj Žižek"
+      }
+    ]
+  }
+]
