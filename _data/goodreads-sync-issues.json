@@ -28,5 +28,25 @@
         "author": "Slavoj Žižek"
       }
     ]
+  },
+  {
+    "reviewId": "9140793211",
+    "title": "Devoted to Death: Santa Muerte, the Skeleton Saint",
+    "author": "R. Andrew Chesnut",
+    "status": "want_to_read",
+    "rating": null,
+    "reason": "ambiguous editions",
+    "candidates": [
+      {
+        "id": 9950330,
+        "title": "Devoted to Death: Santa Muerte, the Skeleton Saint",
+        "author": "Chesnut, R. Andrew"
+      },
+      {
+        "id": 9891188,
+        "title": "Devoted to Death: Santa Muerte, the Skeleton Saint",
+        "author": "R. Andrew Chesnut"
+      }
+    ]
   }
 ]
