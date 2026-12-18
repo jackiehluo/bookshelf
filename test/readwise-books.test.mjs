@@ -87,6 +87,21 @@ test("uses the source shelf-change date for a status change", () => {
   assert.equal(updated.dateAdded, "2026-10-20");
 });
 
+test("dates a status change today when Readwise reports an earlier shelf date", () => {
+  const reading = {
+    ...existing, status: "reading", dateRead: null, rating: null, dateAdded: "2026-11-29",
+    sourceState: { readwiseBooks: { dateRead: null, rating: null } },
+  };
+  const stopped = { ...incoming, status: "dnf", dateRead: null, rating: null, dateAdded: "2026-08-01" };
+  const [updated] = mergeReadwiseBooks([reading], [stopped], {}, "2026-12-16");
+  assert.equal(updated.status, "dnf");
+  assert.equal(updated.dateAdded, "2026-12-16");
+  assert.deepEqual(mergeReadwiseBooks([updated], [stopped], {}, "2026-12-17"), [updated]);
+
+  const [later] = mergeReadwiseBooks([reading], [{ ...stopped, dateAdded: "2026-12-10" }], {}, "2026-12-16");
+  assert.equal(later.dateAdded, "2026-12-10");
+});
+
 test("fetches all pages and refuses to forward credentials to another host", async (t) => {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url) => {

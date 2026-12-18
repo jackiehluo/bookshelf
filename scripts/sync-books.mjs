@@ -251,7 +251,17 @@ export const mergeBooks = (existingBooks, incomingBooks) => {
   return merged;
 };
 
-export const mergeReadwiseBooks = (existingBooks, incomingBooks, matchOverrides = {}) => {
+// Readwise can report an old shelf date after a status change (it falls back to when the book was
+// first shelved), which would bury a just-abandoned book deep in the list. A date no newer than the
+// previous status means the change happened now.
+const statusChangeDate = (existing, book, today) => {
+  if (!existing.sourceState?.readwiseBooks || !existing.dateAdded) return book.dateAdded || existing.dateAdded;
+  return book.dateAdded > existing.dateAdded ? book.dateAdded : today;
+};
+
+export const mergeReadwiseBooks = (
+  existingBooks, incomingBooks, matchOverrides = {}, today = new Date().toISOString().slice(0, 10),
+) => {
   const merged = structuredClone(existingBooks);
   const catalogIds = new Set(merged.map(({ id }) => id));
   for (const id of Object.values(matchOverrides)) {
@@ -291,7 +301,7 @@ export const mergeReadwiseBooks = (existingBooks, incomingBooks, matchOverrides 
         : existing.rating ?? book.rating,
       dateAdded: existing.status === book.status
         ? existing.dateAdded || book.dateAdded
-        : book.dateAdded || existing.dateAdded,
+        : statusChangeDate(existing, book, today),
       coverUrl: existing.coverUrl || book.coverUrl,
       identifiers: mergeIdentifiers(book.identifiers, existing.identifiers),
       highlights: existing.highlights || [],
