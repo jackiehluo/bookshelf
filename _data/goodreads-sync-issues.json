@@ -15,6 +15,21 @@
     ]
   },
   {
+    "reviewId": "7084214555",
+    "title": "Accelerando",
+    "author": "Charles Stross",
+    "status": "currently_reading",
+    "rating": null,
+    "reason": "multiple Goodreads reviews match the same Readwise book",
+    "candidates": [
+      {
+        "id": 1770877,
+        "title": "Accelerando",
+        "author": "Charles Stross"
+      }
+    ]
+  },
+  {
     "reviewId": "9140793211",
     "title": "Devoted to Death: Santa Muerte, the Skeleton Saint",
     "author": "R. Andrew Chesnut",
@@ -38,7 +53,7 @@
     "reviewId": "9200466086",
     "title": "Passionate Marriage: Keeping Love and Intimacy Alive in Committed Relationships",
     "author": "David Schnarch",
-    "status": "currently_reading",
+    "status": "finished",
     "rating": null,
     "reason": "title differs from an existing book",
     "candidates": [
@@ -46,6 +61,51 @@
         "id": 14728235,
         "title": "Passionate Marriage",
         "author": "David Schnarch"
+      }
+    ]
+  },
+  {
+    "reviewId": "9209067951",
+    "title": "Accelerando",
+    "author": "Charles Stross",
+    "status": "currently_reading",
+    "rating": null,
+    "reason": "multiple Goodreads reviews match the same Readwise book",
+    "candidates": [
+      {
+        "id": 1770877,
+        "title": "Accelerando",
+        "author": "Charles Stross"
+      }
+    ]
+  },
+  {
+    "reviewId": "9210347823",
+    "title": "The Enchantment of Modern Life: Attachments, Crossings, and Ethics.",
+    "author": "Jane Bennett",
+    "status": "want_to_read",
+    "rating": null,
+    "reason": "title differs from an existing book",
+    "candidates": [
+      {
+        "id": 15308937,
+        "title": "The Enchantment of Modern Life",
+        "author": "Jane Bennett"
+      }
+    ]
+  },
+  {
+    "reviewId": "9210348267",
+    "title": "Artificial Intimacy: Who We Become When We Talk to Machines",
+    "author": "Sherry Turkle",
+    "status": "want_to_read",
+    "rating": null,
+    "reason": "title differs from an existing book",
+    "candidates": [
+      {
+        "id": 15308933,
+        "title": "Artificial Intimacy",
+        "author": "Sherry Turkle"
       }
     ]
   }
