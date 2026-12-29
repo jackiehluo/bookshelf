@@ -54,28 +54,13 @@
     "title": "Passionate Marriage: Keeping Love and Intimacy Alive in Committed Relationships",
     "author": "David Schnarch",
     "status": "finished",
-    "rating": null,
+    "rating": 4,
     "reason": "title differs from an existing book",
     "candidates": [
       {
         "id": 14728235,
         "title": "Passionate Marriage",
         "author": "David Schnarch"
-      }
-    ]
-  },
-  {
-    "reviewId": "9209067951",
-    "title": "Accelerando",
-    "author": "Charles Stross",
-    "status": "currently_reading",
-    "rating": null,
-    "reason": "multiple Goodreads reviews match the same Readwise book",
-    "candidates": [
-      {
-        "id": 1770877,
-        "title": "Accelerando",
-        "author": "Charles Stross"
       }
     ]
   },
