@@ -46,19 +46,30 @@ main {
   padding-top: 10vh;
 }
 
+.bookshelf-home,
 .bookshelf-filter {
   position: absolute;
   top: 1.25rem;
-  right: 1.25rem;
   color: var(--faint);
   font-size: 0.72rem;
 }
 
+.bookshelf-home {
+  left: 1.25rem;
+}
+
+.bookshelf-filter {
+  right: 1.25rem;
+}
+
+.bookshelf-home:hover,
+.bookshelf-home:focus-visible,
 .bookshelf-filter:hover,
 .bookshelf-filter:focus-visible {
   color: var(--ink);
 }
 
+.bookshelf-home:focus-visible,
 .bookshelf-filter:focus-visible {
   outline: 1px solid var(--faint);
   outline-offset: 3px;
